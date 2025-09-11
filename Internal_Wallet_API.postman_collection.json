@@ -1,0 +1,868 @@
+{
+	"info": {
+		"_postman_id": "12345678-1234-1234-1234-123456789012",
+		"name": "Internal Wallet Transaction System API",
+		"description": "Complete API collection for the Internal Wallet Transaction System. This collection includes all endpoints for authentication, user management, wallet operations, and transactions.\n\n**Getting Started:**\n1. Start with 'Auth - Sign In' to get a token\n2. Copy the token from the response\n3. Set up global token variable:\n   - Go to Postman Settings (gear icon) → Variables\n   - Add variable: `token` with the copied token value\n   - OR create an Environment with `token` variable\n4. All requests will now automatically use {{token}} variable\n5. Test wallet and transaction operations\n\n**Base URL:** http://localhost:3000",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Auth - Sign In",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const response = pm.response.json();",
+									"    console.log('Token:', response.token);",
+									"    console.log('Copy this token and use it in Authorization headers of other requests');",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"john@example.com\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/auth/sign_in",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"auth",
+								"sign_in"
+							]
+						},
+						"description": "Sign in with email to get authentication token. Use the returned token in Authorization header for other requests."
+					},
+					"response": []
+				},
+				{
+					"name": "Auth - Get Profile",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "Uses global {{token}} variable - set this in Postman Environment or Globals"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/api/auth/profile",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"auth",
+								"profile"
+							]
+						},
+						"description": "Get current user profile information"
+					},
+					"response": []
+				},
+				{
+					"name": "Auth - Sign Out",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "Uses global {{token}} variable - set this in Postman Environment or Globals"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/api/auth/sign_out",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"auth",
+								"sign_out"
+							]
+						},
+						"description": "Sign out and invalidate current session"
+					},
+					"response": []
+				}
+			],
+			"description": "Authentication endpoints for managing user sessions"
+		},
+		{
+			"name": "Users",
+			"item": [
+				{
+					"name": "Users - List All",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "Uses global {{token}} variable - set this in Postman Environment or Globals"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/api/users",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"users"
+							]
+						},
+						"description": "Get list of all users with their wallet information"
+					},
+					"response": []
+				},
+				{
+					"name": "Users - Get User by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "Uses global {{token}} variable - set this in Postman Environment or Globals"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/api/users/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"users",
+								"1"
+							]
+						},
+						"description": "Get specific user details including wallet balance"
+					},
+					"response": []
+				},
+				{
+					"name": "Users - Create User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "Uses global {{token}} variable - set this in Postman Environment or Globals"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"user\": {\n    \"name\": \"Alice Johnson\",\n    \"email\": \"alice@example.com\"\n  }\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/users",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"users"
+							]
+						},
+						"description": "Create a new user (wallet is automatically created)"
+					},
+					"response": []
+				},
+				{
+					"name": "Users - Update User",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "Uses global {{token}} variable - set this in Postman Environment or Globals"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"user\": {\n    \"name\": \"Alice Updated\",\n    \"email\": \"alice.updated@example.com\"\n  }\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/users/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"users",
+								"1"
+							]
+						},
+						"description": "Update existing user information"
+					},
+					"response": []
+				}
+			],
+			"description": "User management endpoints"
+		},
+		{
+			"name": "Teams",
+			"item": [
+				{
+					"name": "Teams - List All",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "Uses global {{token}} variable - set this in Postman Environment or Globals"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/api/teams",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"teams"
+							]
+						},
+						"description": "Get list of all teams with their wallet information"
+					},
+					"response": []
+				},
+				{
+					"name": "Teams - Get Team by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "Uses global {{token}} variable - set this in Postman Environment or Globals"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/api/teams/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"teams",
+								"1"
+							]
+						},
+						"description": "Get specific team details including wallet balance"
+					},
+					"response": []
+				},
+				{
+					"name": "Teams - Create Team",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "Uses global {{token}} variable - set this in Postman Environment or Globals"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"team\": {\n    \"name\": \"Engineering Team\",\n    \"description\": \"Software engineering and development team\"\n  }\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/teams",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"teams"
+							]
+						},
+						"description": "Create a new team (wallet is automatically created)"
+					},
+					"response": []
+				},
+				{
+					"name": "Teams - Update Team",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "Uses global {{token}} variable - set this in Postman Environment or Globals"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"team\": {\n    \"name\": \"Updated Engineering Team\",\n    \"description\": \"Updated description for engineering team\"\n  }\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/teams/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"teams",
+								"1"
+							]
+						},
+						"description": "Update existing team information"
+					},
+					"response": []
+				}
+			],
+			"description": "Team management endpoints"
+		},
+		{
+			"name": "Stocks",
+			"item": [
+				{
+					"name": "Stocks - List All",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "Uses global {{token}} variable - set this in Postman Environment or Globals"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/api/stocks",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"stocks"
+							]
+						},
+						"description": "Get list of all stocks with their wallet information"
+					},
+					"response": []
+				},
+				{
+					"name": "Stocks - Get Stock by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "Uses global {{token}} variable - set this in Postman Environment or Globals"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/api/stocks/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"stocks",
+								"1"
+							]
+						},
+						"description": "Get specific stock details including wallet balance"
+					},
+					"response": []
+				},
+				{
+					"name": "Stocks - Create Stock",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "Uses global {{token}} variable - set this in Postman Environment or Globals"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"stock\": {\n    \"symbol\": \"NVDA\",\n    \"name\": \"NVIDIA Corporation\"\n  }\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/stocks",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"stocks"
+							]
+						},
+						"description": "Create a new stock (wallet is automatically created)"
+					},
+					"response": []
+				},
+				{
+					"name": "Stocks - Update Stock",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "Uses global {{token}} variable - set this in Postman Environment or Globals"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"stock\": {\n    \"symbol\": \"NVDA\",\n    \"name\": \"NVIDIA Corporation Updated\"\n  }\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/stocks/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"stocks",
+								"1"
+							]
+						},
+						"description": "Update existing stock information"
+					},
+					"response": []
+				},
+				{
+					"name": "Stocks - Get Live Price",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "Uses global {{token}} variable - set this in Postman Environment or Globals"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/api/stocks/1/price",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"stocks",
+								"1",
+								"price"
+							]
+						},
+						"description": "Get live stock price from RapidAPI (requires RAPIDAPI_KEY environment variable)"
+					},
+					"response": []
+				}
+			],
+			"description": "Stock management and price fetching endpoints"
+		},
+		{
+			"name": "Wallets",
+			"item": [
+				{
+					"name": "Wallets - List All",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "Uses global {{token}} variable - set this in Postman Environment or Globals"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/api/wallets",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"wallets"
+							]
+						},
+						"description": "Get list of all wallets for all entities (Users, Teams, Stocks)"
+					},
+					"response": []
+				},
+				{
+					"name": "Wallets - Get Wallet Details",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "Uses global {{token}} variable - set this in Postman Environment or Globals"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/api/wallets/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"wallets",
+								"1"
+							]
+						},
+						"description": "Get detailed wallet information including recent transactions"
+					},
+					"response": []
+				},
+				{
+					"name": "Wallets - Refresh Balance",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "Uses global {{token}} variable - set this in Postman Environment or Globals"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/api/wallets/1/refresh_balance",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"wallets",
+								"1",
+								"refresh_balance"
+							]
+						},
+						"description": "Manually refresh wallet balance from transaction history"
+					},
+					"response": []
+				}
+			],
+			"description": "Wallet management endpoints"
+		},
+		{
+			"name": "Transactions",
+			"item": [
+				{
+					"name": "Transactions - List All",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "Uses global {{token}} variable - set this in Postman Environment or Globals"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/api/transactions",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"transactions"
+							]
+						},
+						"description": "Get list of all transactions (limited to 50 by default)"
+					},
+					"response": []
+				},
+				{
+					"name": "Transactions - Get Transaction by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "Uses global {{token}} variable - set this in Postman Environment or Globals"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/api/transactions/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"transactions",
+								"1"
+							]
+						},
+						"description": "Get specific transaction details"
+					},
+					"response": []
+				},
+				{
+					"name": "Transactions - Create Credit",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "Uses global {{token}} variable - set this in Postman Environment or Globals"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"target_wallet_id\": 1,\n  \"amount\": 500.00,\n  \"description\": \"Salary payment\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/transactions/credit",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"transactions",
+								"credit"
+							]
+						},
+						"description": "Create credit transaction (money coming into wallet from external source). Source wallet must be null, target wallet must be specified."
+					},
+					"response": []
+				},
+				{
+					"name": "Transactions - Create Debit",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "Uses global {{token}} variable - set this in Postman Environment or Globals"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"source_wallet_id\": 1,\n  \"amount\": 100.00,\n  \"description\": \"ATM withdrawal\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/transactions/debit",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"transactions",
+								"debit"
+							]
+						},
+						"description": "Create debit transaction (money going out of wallet to external destination). Source wallet must be specified, target wallet must be null."
+					},
+					"response": []
+				},
+				{
+					"name": "Transactions - Create Transfer",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "Uses global {{token}} variable - set this in Postman Environment or Globals"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"source_wallet_id\": 1,\n  \"target_wallet_id\": 2,\n  \"amount\": 250.00,\n  \"description\": \"Transfer to team budget\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/transactions/transfer",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"transactions",
+								"transfer"
+							]
+						},
+						"description": "Create transfer transaction (money moving between two wallets). Both source and target wallets must be specified and different."
+					},
+					"response": []
+				}
+			],
+			"description": "Transaction management endpoints for Credits, Debits, and Transfers"
+		},
+		{
+			"name": "Health Check",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/up",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"up"
+							]
+						},
+						"description": "Health check endpoint to verify API is running"
+					},
+					"response": []
+				},
+				{
+					"name": "Root Endpoint",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								""
+							]
+						},
+						"description": "Root endpoint returning API welcome message"
+					},
+					"response": []
+				}
+			],
+			"description": "System health and status endpoints"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	]
+}
